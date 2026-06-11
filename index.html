@@ -64,6 +64,40 @@
   img, canvas { max-width: 100%; }
   .btn { justify-content: center; text-align: center; max-width: 100%; }
 
+  @media (min-width: 768px) {
+    #top {
+      min-height: clamp(680px, 88vh, 840px) !important;
+      height: auto;
+      display: block !important;
+    }
+    #top > .flex-1 {
+      display: none !important;
+    }
+    #top > img.float-prod {
+      top: clamp(7rem, 18vh, 11rem) !important;
+      right: clamp(2.25rem, 8vw, 8.5rem) !important;
+      width: clamp(24rem, 34vw, 35rem) !important;
+      max-width: 560px !important;
+      z-index: 12;
+    }
+    #top .relative.z-20 {
+      min-height: clamp(580px, calc(88vh - 5rem), 730px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: clamp(6rem, 11vh, 8rem);
+      padding-bottom: clamp(3rem, 7vh, 5rem);
+    }
+    #top h1 {
+      max-width: min(58vw, 860px);
+      font-size: clamp(3.25rem, 5.3vw, 5.55rem) !important;
+      line-height: 1.03 !important;
+    }
+    #top .mt-8 {
+      margin-top: clamp(1.75rem, 4vh, 2.75rem) !important;
+    }
+  }
+
   @media (max-width: 767px) {
     *, *::before, *::after { min-width: 0; }
     header.fixed .max-w-content { padding: 0.55rem 0.75rem; }
