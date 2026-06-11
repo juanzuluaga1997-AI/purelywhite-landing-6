@@ -25,9 +25,9 @@
 <link rel="stylesheet" href="https://db.onlinewebfonts.com/c/04e6981992c0e2e7642af2074ebe3901?family=Helvetica+Now+Display+Bold" />
 <style>
   :root { --brand: #0066ff; --navy: #192837; }
-  * { -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
   html { scroll-behavior: smooth; }
-  body { font-family: 'Inter', sans-serif; color: var(--navy); background: #fff; overflow-x: hidden; }
+  body { margin: 0; font-family: 'Inter', sans-serif; color: var(--navy); background: #fff; overflow-x: hidden; }
   .font-display { font-family: 'Helvetica Now Display Bold', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; }
 
   /* ---- Text-roll hover animation ---- */
@@ -100,46 +100,103 @@
 
   @media (max-width: 767px) {
     *, *::before, *::after { min-width: 0; }
+    #mobileMenu.hidden { display: none !important; }
+    header.fixed .hidden { display: none !important; }
+    header.fixed {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 40;
+    }
     header.fixed .max-w-content { padding: 0.55rem 0.75rem; }
-    header.fixed nav { border-radius: 1.6rem; }
+    header.fixed nav {
+      align-items: center;
+      background: #fff;
+      border-radius: 1.6rem;
+      box-shadow: 0 4px 24px rgba(25,40,55,0.08);
+      display: flex;
+      justify-content: space-between;
+    }
+    header.fixed a { color: inherit; text-decoration: none; }
+    header.fixed .flex.items-center { display: flex; align-items: center; }
     header.fixed .font-display { font-size: 14px; }
+    header.fixed button {
+      align-items: center;
+      border: 0;
+      cursor: pointer;
+      display: grid;
+      justify-items: center;
+    }
 
     #top {
-      min-height: 100svh;
-      padding-top: 5.25rem;
+      min-height: auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      overflow: hidden !important;
+      padding-top: 0;
+      position: relative !important;
     }
+    #top > .flex-1 { display: none !important; }
     #top > img.float-prod {
+      display: block;
+      height: auto;
+      max-width: 100%;
+      order: 2;
+      position: relative !important;
       width: min(86vw, 340px);
-      left: 50%;
-      right: auto;
-      top: 6.8rem;
-      transform: translateX(-50%);
+      left: auto !important;
+      right: auto !important;
+      top: auto !important;
+      transform: none !important;
+      margin: 0 auto 1.4rem;
       animation: none;
       opacity: 0.96;
       filter: drop-shadow(0 22px 34px rgba(0,60,140,0.16)) !important;
     }
+    #top .relative.z-20 > p {
+      font-size: 11px !important;
+      letter-spacing: 0.16em !important;
+      margin-bottom: 0.85rem !important;
+    }
     #top h1 {
-      max-width: 11.2em;
-      font-size: clamp(2.1rem, 11.5vw, 3.05rem) !important;
-      line-height: 1.02 !important;
+      max-width: 10.9em;
+      font-size: clamp(1.88rem, 8.85vw, 2.42rem) !important;
+      line-height: 1.04 !important;
+      margin: 0;
     }
     #top .relative.z-20 {
+      margin-left: auto;
+      margin-right: auto;
+      max-width: 1440px;
+      order: 1;
+      position: relative !important;
+      padding-top: 6.25rem;
       padding-left: 1rem;
       padding-right: 1rem;
-      padding-bottom: 2.4rem;
+      padding-bottom: 1rem;
+      width: 100%;
+      z-index: 20;
+    }
+    #top .mt-8 {
+      margin-top: 1.15rem !important;
+      gap: 0.75rem !important;
     }
     #top .btn-blue {
       width: 100%;
-      max-width: 20.5rem;
+      max-width: 100%;
       justify-content: space-between;
       padding: 0.62rem 0.62rem 0.62rem 1.25rem !important;
     }
     #top .inline-flex.bg-white {
       border-radius: 1.25rem;
       width: 100%;
-      max-width: 21.5rem;
+      max-width: 100%;
       align-items: flex-start;
       line-height: 1.35;
+      padding: 0.78rem 1rem !important;
+    }
+    .proof-section .max-w-content {
+      padding-top: 1.4rem !important;
+      padding-bottom: 1.6rem !important;
     }
 
     section .max-w-content,
@@ -226,10 +283,11 @@
 
   @media (max-width: 390px) {
     #top > img.float-prod {
-      width: min(88vw, 318px);
-      top: 6.95rem;
+      width: min(86vw, 314px);
+      margin-bottom: 1.15rem;
     }
-    #top h1 { font-size: 2rem !important; }
+    #top .relative.z-20 { padding-top: 6rem; }
+    #top h1 { font-size: 1.86rem !important; }
     header.fixed .font-display { max-width: 8.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   }
 </style>
@@ -330,7 +388,7 @@
 <main>
 
 <!-- ============ SOCIAL PROOF BAR ============ -->
-<section class="bg-white border-b border-gray-100">
+<section class="proof-section bg-white border-b border-gray-100">
   <div class="max-w-content mx-auto px-5 sm:px-8 lg:px-12 py-10 sm:py-12">
     <div class="grid grid-cols-2 lg:grid-cols-4 divide-y divide-x divide-gray-100 lg:divide-y-0 text-center">
       <div class="px-4 py-5 lg:py-2">
